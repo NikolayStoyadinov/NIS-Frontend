@@ -1,10 +1,129 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Site Dashboard - NIS</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+
+<main class="container">
+
+    <header class="page-header">
+        <div>
+            <h1>Site Dashboard</h1>
+            <p>Network Inventory System</p>
+        </div>
+
+        <div class="header-actions">
+            <a th:href="@{/sites}" class="button-link">
+                Back to Sites
+            </a>
+
+            <form th:action="@{/logout}" method="post">
+                <button type="submit">Logout</button>
+            </form>
+        </div>
+    </header>
+
+    <div th:if="${error}" class="error-message"
+         th:text="${error}">
+    </div>
+
+    <section th:if="${site != null}" class="site-details">
+
+        <h2 th:text="${site.name}">Site Name</h2>
+
+        <div class="details-grid">
+
+            <div>
+                <span>Site Code</span>
+                <strong th:text="${site.siteCode}"></strong>
+            </div>
+
+            <div>
+                <span>City</span>
+                <strong th:text="${site.city}"></strong>
+            </div>
+
+            <div>
+                <span>Country</span>
+                <strong th:text="${site.countryCode}"></strong>
+            </div>
+
+            <div>
+                <span>Address</span>
+                <strong th:text="${site.address}"></strong>
+            </div>
+
+            <div>
+                <span>Status</span>
+                <strong th:text="${site.status}"></strong>
+            </div>
+
+            <div>
+                <span>Coordinates</span>
+                <strong>
+                    <span th:text="${site.latitude}"></span>,
+                    <span th:text="${site.longitude}"></span>
+                </strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <section class="router-section">
+
+        <div class="section-header">
+            <h2>Routers</h2>
+
+            <span th:text="${#lists.size(routers)} + ' routers'">
+                0 routers
+            </span>
+        </div>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Hostname</th>
+                <th>Vendor</th>
+                <th>Model</th>
+                <th>Serial Number</th>
+                <th>Management IP</th>
+                <th>Software Version</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+
+            <tbody>
+
+            <tr th:each="router : ${routers}">
+                <td th:text="${router.hostname}"></td>
+                <td th:text="${router.vendor}"></td>
+                <td th:text="${router.model}"></td>
+                <td th:text="${router.serialNumber}"></td>
+                <td th:text="${router.managementIp}"></td>
+                <td th:text="${router.softwareVersion}"></td>
+                <td th:text="${router.status}"></td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(routers)}">
+                <td colspan="7">
+                    No routers assigned to this site.
+                </td>
+            </tr>
+
+            </tbody>
+        </table>
+
+    </section>
+
+</main>
 
 </body>
 </html>

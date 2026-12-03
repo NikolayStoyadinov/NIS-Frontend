@@ -1,10 +1,100 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Network Sites - NIS</title>
+
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+
+<main class="container">
+
+    <header class="page-header">
+        <div>
+            <h1>Network Sites</h1>
+            <p>Network Inventory System</p>
+        </div>
+
+        <form th:action="@{/logout}" method="post">
+            <button type="submit">Logout</button>
+        </form>
+    </header>
+
+    <div th:if="${error}" class="error-message"
+         th:text="${error}">
+    </div>
+
+    <section th:if="${sites != null}">
+
+        <p>
+            Total sites:
+            <strong th:text="${sitePage.totalElements}"></strong>
+        </p>
+
+        <table>
+            <thead>
+            <tr>
+                <th>Site Code</th>
+                <th>Name</th>
+                <th>City</th>
+                <th>Country</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr th:each="site : ${sites}">
+                <td th:text="${site.siteCode}"></td>
+                <td th:text="${site.name}"></td>
+                <td th:text="${site.city}"></td>
+                <td th:text="${site.countryCode}"></td>
+                <td th:text="${site.status}"></td>
+
+                <td>
+                    <a th:href="@{/sites/{id}(id=${site.id})}">
+                        View
+                    </a>
+                </td>
+            </tr>
+
+            <tr th:if="${#lists.isEmpty(sites)}">
+                <td colspan="6">
+                    No Network Sites found.
+                </td>
+            </tr>
+            </tbody>
+        </table>
+
+        <nav class="pagination"
+             th:if="${sitePage.totalPages > 1}">
+
+            <a th:if="${sitePage.number > 0}"
+               th:href="@{/sites(page=${sitePage.number - 1},size=${sitePage.size})}">
+                Previous
+            </a>
+
+            <span>
+                    Page
+                    <span th:text="${sitePage.number + 1}"></span>
+                    of
+                    <span th:text="${sitePage.totalPages}"></span>
+                </span>
+
+            <a th:if="${sitePage.number + 1 < sitePage.totalPages}"
+               th:href="@{/sites(page=${sitePage.number + 1},size=${sitePage.size})}">
+                Next
+            </a>
+
+        </nav>
+
+    </section>
+
+</main>
 
 </body>
 </html>
